@@ -1,4 +1,7 @@
-FROM rockylinux:10@sha256:48fbd5632d0593a347f3a36b30ae857b3a4a66862a013be9d2ce47d1eb94d61c
+FROM rockylinux:9@sha256:03303863808e9cd79f0c58c833db3e5f9cde9f2abe16804a267b05dc54af86e4
+
+RUN . /etc/os-release \
+    && test "${VERSION_ID%%.*}" = "9"
 
 RUN dnf install -y dnf-plugins-core epel-release \
     && dnf config-manager --set-enabled crb \
